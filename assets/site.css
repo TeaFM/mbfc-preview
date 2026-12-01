@@ -1227,7 +1227,7 @@ position: relative;
 min-height: 100vh;
 align-content: start;
 padding-top: 3.75rem;
-padding-bottom: 4.75rem;
+padding-bottom: 25.5rem;
 }
 .intro-lead {
 grid-column: 1 / -1;
@@ -2295,7 +2295,7 @@ margin-top: 1.5rem;
 position: relative;
 align-content: start;
 padding-top: 1.25rem;
-padding-bottom: 20.875rem;
+padding-bottom: 25.5rem;
 }
 .offer-intro-lead {
 grid-column: 1 / -1;
@@ -2614,7 +2614,7 @@ position: relative;
 z-index: 1;
 align-content: start;
 margin-top: 1.25rem;
-padding-bottom: 25rem;
+padding-bottom: 27rem;
 }
 .icp-hero-line-2 {
 grid-column: 1 / -1;
@@ -2843,10 +2843,35 @@ margin-top: 0.75rem;
 grid-column: 1 / -1;
 margin-top: 0;
 }
+.demo-screen {
+aspect-ratio: 16 / 10;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 1.25rem;
+border: var(--stroke-thin) dashed var(--color-accent);
+overflow: hidden;
+}
+.demo-screen.is-filled {
+border-style: solid;
+}
+.demo-shot {
+width: 100%;
+height: 100%;
+object-fit: cover;
+object-position: top left;
+}
+@media (min-width: 1024px) {
+.sec-demo .numbered-item:first-child {
+padding-right: 1.25rem;
+}
+}
 .sec-numbered .footnote,
 .sec-price .footnote,
 .sec-figures .footnote,
-.sec-table .footnote {
+.sec-table .footnote,
+.sec-columns .footnote,
+.sec-grid4 .footnote {
 grid-column: 1 / -1;
 }
 @media (min-width: 1024px) {
@@ -2867,7 +2892,9 @@ grid-column: 7 / -1;
 .sec-numbered .footnote,
 .sec-price .footnote,
 .sec-figures .footnote,
-.sec-table .footnote {
+.sec-table .footnote,
+.sec-columns .footnote,
+.sec-grid4 .footnote {
 grid-column: 3 / span 6;
 }
 }
@@ -2927,6 +2954,12 @@ max-width: 16rem;
 .figures {
 grid-template-columns: repeat(4, minmax(0, 1fr));
 column-gap: 0.9375rem;
+}
+.figures-2 {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.figures-2 .figure-caption {
+max-width: 30rem;
 }
 }
 .grid-lead {
@@ -3301,52 +3334,15 @@ position: relative;
 .case-col-mask {
 display: none;
 }
-.case-pictures {
-display: grid;
-gap: 1.5rem;
-}
 .case-picture {
 position: relative;
 aspect-ratio: 16 / 10;
-}
-.case-picture-dither {
-width: 100%;
-height: 100%;
-}
-.case-picture-tall {
-aspect-ratio: 910 / 1287;
-}
-.case-pictures-caption {
-margin-top: 1.5rem;
-}
-.case-docs {
-margin-top: 2.5rem;
-}
-.case-doc + .case-doc {
-margin-top: 1.5rem;
-}
-.case-doc-link {
-display: block;
-}
-.case-doc-desc {
-display: block;
-margin-top: 0.25rem;
-}
-.case-doc-link:hover .title-md {
-text-decoration: underline;
-text-underline-offset: 0.2em;
-}
-.case-body + .case-docs {
-margin-top: 2.5rem;
 }
 .case-lines li + li {
 margin-top: 0.75em;
 }
 .case-col-more {
 margin-top: 6.25rem;
-}
-.case-lab-link {
-margin-top: 2.5rem;
 }
 .case-cta {
 margin-top: 3.125rem;
