@@ -349,8 +349,10 @@ type: kind === 'title' ? 'lines, words, chars' : 'lines',
 mask: 'lines',
 autoSplit: true,
 linesClass: 'line-split',
+wordsClass: 'word-split',
 onSplit: function (self) {
 var targets = kind === 'title' ? self.chars : self.lines;
+self.masks.forEach(function (mask) { mask.style.overflow = 'visible'; });
 var anim = gsap.timeline({ paused: !started });
 if (kind === 'title') {
 anim.fromTo(targets, { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, stagger: { amount: 0.2 }, ease: 'power4.out', delay: delay });
