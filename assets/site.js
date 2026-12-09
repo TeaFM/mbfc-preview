@@ -425,7 +425,7 @@ var tl = gsap.timeline({
 onComplete: function () {
 var slot = $('.lockup-mark', lockup);
 var from = mark.getBoundingClientRect();
-var unit = from.width / 536.05;
+var unit = from.width / 496.9;
 body.appendChild(mark);
 gsap.set(mark, { position: 'fixed', left: from.left, top: from.top, width: from.width, height: from.height, margin: 0, zIndex: 1600, rotate: 0, x: 0, y: 0, transformOrigin: '0 0' });
 Flip.fit(preloader, lockup, { duration: 1.33, ease: 'power4.inOut', scale: true, absolute: true, getVars: false,
