@@ -511,6 +511,7 @@ lenis.scrollTo(target, { offset: 0 });
 });
 var navIntro = null;
 var navLinks = $$('[data-nav-link]');
+navLinks.concat($$('footer a')).forEach(function (a) { a.ownText = a.textContent; });
 var navRules = $$('[data-nav-rule]');
 var menuBtn = $('[data-menu-toggle]');
 var menuSlide = null;
@@ -606,7 +607,7 @@ tl.fromTo(el, { scrambleText: { text: '_' } }, { scrambleText: { text: text, spe
 (el.closest('a, button') || el).addEventListener('focus', function () { tl.progress(1); });
 });
 navLinks.concat($$('footer a')).forEach(function (a) {
-var text = a.textContent;
+var text = a.ownText;
 var isNav = a.hasAttribute('data-nav-link');
 a.addEventListener('mouseenter', function () {
 if (isNav && (!navIn || (navIntro && navIntro.isActive()))) { return; }
