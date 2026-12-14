@@ -80,6 +80,17 @@ closeMenu();
 });
 $$('a', menuPanel).forEach(function (a) { a.addEventListener('click', function () { closeMenu(); }); });
 }
+var actionLink = $('[data-action]');
+if (actionLink) {
+var tipOn = function () { actionLink.removeAttribute('data-tip-off'); };
+doc.addEventListener('keydown', function (e) {
+if (e.key === 'Escape' && !menuOpen && (actionLink.matches(':hover') || doc.activeElement === actionLink)) {
+actionLink.setAttribute('data-tip-off', '');
+}
+});
+actionLink.addEventListener('mouseleave', tipOn);
+actionLink.addEventListener('blur', tipOn);
+}
 var accordionHooks = { onToggle: null };
 $$('[data-accordion]').forEach(function (acc) {
 var items = $$('[data-accordion-item]', acc);
