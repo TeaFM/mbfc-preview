@@ -617,7 +617,7 @@ tl.fromTo(el, { scrambleText: { text: '_' } }, { scrambleText: { text: text, spe
 }, { start: bottom ? 'top bottom' : 'top 80%' });
 (el.closest('a, button') || el).addEventListener('focus', function () { tl.progress(1); });
 });
-navLinks.concat($$('footer a')).forEach(function (a) {
+navLinks.concat($$('footer a').filter(function (a) { return !a.closest('.footer-credits'); })).forEach(function (a) {
 var text = a.ownText;
 var isNav = a.hasAttribute('data-nav-link');
 a.addEventListener('mouseenter', function () {
